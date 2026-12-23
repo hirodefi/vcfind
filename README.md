@@ -50,7 +50,7 @@ export VCFIND_KEY="vcfind_your_key_here"
 ### 2. Try it
 
 ```bash
-curl -H "x-key: $VCFIND_KEY" "https://vcfind.io/v1/ten?for=yourstartup.com"
+curl -H "x-key: $VCFIND_KEY" "https://vcfind.io/v1?for=yourstartup.com"
 ```
 
 ### 3. Tell your agent about it
@@ -60,7 +60,7 @@ Paste this into any agent that can run a command or call a web address. Put it i
 ```text
 You can find investors for my startup with VC Find.
 
-Call: GET https://vcfind.io/v1/ten?for=WEBSITE
+Call: GET https://vcfind.io/v1?for=WEBSITE
 Header: x-key, with the value of the environment variable VCFIND_KEY
 
 - "for" is my website, or what we build in plain words
@@ -85,7 +85,7 @@ My website is yourstartup.com. Start by showing me the ten who fit best and why.
 One address, one header:
 
 ```
-GET https://vcfind.io/v1/ten
+GET https://vcfind.io/v1
 x-key: vcfind_your_key_here
 ```
 
@@ -120,7 +120,7 @@ An example with a made-up investor:
       ]
     }
   ],
-  "next": "https://vcfind.io/v1/ten?for=yourstartup.com&page=2",
+  "next": "https://vcfind.io/v1?for=yourstartup.com&page=2",
   "left_today": 90,
   "note": "Emails are not checked and may be out of date."
 }
@@ -140,7 +140,7 @@ import os, requests
 def find_investors(startup, want="", page=1):
     """Up to ten investors who fit a startup. startup is a website, or what it builds in plain words."""
     r = requests.get(
-        "https://vcfind.io/v1/ten",
+        "https://vcfind.io/v1",
         headers={"x-key": os.environ["VCFIND_KEY"]},
         params={"for": startup, "want": want, "page": page},
         timeout=60,
@@ -158,7 +158,7 @@ Building your own agent? Give it `find_investors` as a tool.
 
 ```js
 const ask = new URLSearchParams({ for: 'yourstartup.com', want: 'angels' })
-const r = await fetch('https://vcfind.io/v1/ten?' + ask, {
+const r = await fetch('https://vcfind.io/v1?' + ask, {
   headers: { 'x-key': process.env.VCFIND_KEY },
 })
 const { investors, next, left_today } = await r.json()
