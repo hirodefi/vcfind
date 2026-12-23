@@ -1,2 +1,197 @@
-# vcfind
-Find the investors who fit your startup, for free
+# VC Find
+
+**Find the investors who fit your startup, for free: [vcfind.io](https://vcfind.io)**
+
+[![VC Find](https://vcfind.io/share/home.jpg)](https://vcfind.io)
+
+Type your website and see the ten investors who fit it best, going by what they have really backed. No card, no paid plan.
+
+You can do it on the website, or let your own AI agent do it with a free API key. This page shows both.
+
+## What it is
+
+Raising money is hard, and finding out who to write to takes weeks. Most services that sell investor contacts charge a lot for a short list. VC Find is free for every founder.
+
+Give it your website, or say what you build and where. For each investor you get, where known:
+
+- what kind of investor they are and where they are based
+- why they fit you
+- the stages and fields they back, and the date of their last deal
+- cheque size
+- the people to talk to
+- website, LinkedIn, X and email
+
+Emails are not checked and may be out of date, so look before you send.
+
+## How it helps
+
+- **Start with a short list.** Ten names that fit are more useful than a thousand that don't.
+- **Know them before you write.** Open an investor and see their latest deals, stages and people.
+- **Narrow it down.** Ask for "angels in London", "seed" or "leads rounds".
+- **Keep the good ones.** Save them to a shortlist with your notes, and take it with you as a file.
+- **Let your agent do the legwork.** It can find the investors, read up on them and draft the first email while you build.
+
+## Use it on the website
+
+1. Go to [vcfind.io](https://vcfind.io) and type your website.
+2. Your first ten investors of the day are open, no account needed.
+3. Sign up with your email for ten more at a time, a narrower search, a shortlist and an API key.
+
+## Connect your AI agent
+
+### 1. Get your key
+
+Sign in at [vcfind.io](https://vcfind.io), open the [Story](https://vcfind.io/story) page and press "create your API key". The key starts with `vcfind_` and is shown once, so save it somewhere safe.
+
+```bash
+export VCFIND_KEY="vcfind_your_key_here"
+```
+
+### 2. Try it
+
+```bash
+curl -H "x-key: $VCFIND_KEY" "https://vcfind.io/v1/ten?for=yourstartup.com"
+```
+
+### 3. Tell your agent about it
+
+Paste this into any agent that can run a command or call a web address. Put it in the file your agent reads at the start (`AGENTS.md`, or its system prompt) if you want it to remember.
+
+```text
+You can find investors for my startup with VC Find.
+
+Call: GET https://vcfind.io/v1/ten?for=WEBSITE
+Header: x-key, with the value of the environment variable VCFIND_KEY
+
+- "for" is my website, or what we build in plain words
+- "want" is optional and narrows it down, for example: angels in London
+- each call gives up to ten investors; for more, call the address in "next"
+- I can see 100 investors a day, so ask me before you go past the first 20
+- emails are not checked, so tell me that when you show me one
+- never write to an investor without asking me first
+
+My website is yourstartup.com. Start by showing me the ten who fit best and why.
+```
+
+### Things to ask it
+
+- "Find ten investors for us and tell me which three to write to first."
+- "Which of these have invested in the last three months?"
+- "Find angels in Berlin who back climate startups."
+- "Draft a short email to each of the top five. Mention a deal they did that is close to us."
+
+## The API
+
+One address, one header:
+
+```
+GET https://vcfind.io/v1/ten
+x-key: vcfind_your_key_here
+```
+
+| Parameter | Needed | What it is |
+| --- | --- | --- |
+| `for` | yes | A website (`yourstartup.com`), or what you build in plain words (`solar panels in Berlin`) |
+| `want` | no | Narrows it down: `angels`, `seed`, `based in London`, `cheques over $1M` |
+| `page` | no | 1 to 10, ten investors on each |
+
+### What comes back
+
+An example with a made-up investor:
+
+```json
+{
+  "for": "Your Startup",
+  "investors": [
+    {
+      "name": "Example Ventures",
+      "why": "Berlin, backed First Company and Second Company",
+      "kind": "Venture capital",
+      "place": "Berlin, Germany",
+      "last_deal": "2026-11-18",
+      "stages": ["Seed", "Series A"],
+      "backs": ["Renewable Energy", "Software"],
+      "cheque_usd": [500000, 3000000],
+      "email": "hello@example.com",
+      "website": "https://example.com",
+      "linkedin": "https://www.linkedin.com/company/example",
+      "people": [
+        { "name": "Jane Example", "title": "Partner" }
+      ]
+    }
+  ],
+  "next": "https://vcfind.io/v1/ten?for=yourstartup.com&page=2",
+  "left_today": 90,
+  "note": "Emails are not checked and may be out of date."
+}
+```
+
+- Anything we do not know is left out, so check that a field is there before you use it.
+- `next` is the address of the next ten. When it is missing, there are no more for this search or for today.
+- `left_today` is how many investors you can still see today.
+- `more_from` comes when you have reached today's limit, and says when it opens again.
+- `not_understood` holds the words from `want` that we could not make sense of.
+
+### In Python
+
+```python
+import os, requests
+
+def find_investors(startup, want="", page=1):
+    """Up to ten investors who fit a startup. startup is a website, or what it builds in plain words."""
+    r = requests.get(
+        "https://vcfind.io/v1/ten",
+        headers={"x-key": os.environ["VCFIND_KEY"]},
+        params={"for": startup, "want": want, "page": page},
+        timeout=60,
+    )
+    r.raise_for_status()
+    return r.json()
+
+for i in find_investors("yourstartup.com", want="seed")["investors"]:
+    print(i["name"], "|", i["why"], "|", i.get("website", ""))
+```
+
+Building your own agent? Give it `find_investors` as a tool.
+
+### In JavaScript
+
+```js
+const ask = new URLSearchParams({ for: 'yourstartup.com', want: 'angels' })
+const r = await fetch('https://vcfind.io/v1/ten?' + ask, {
+  headers: { 'x-key': process.env.VCFIND_KEY },
+})
+const { investors, next, left_today } = await r.json()
+```
+
+Call it from your own computer or server, not from a web page, or everyone who opens the page can read your key.
+
+### When something is wrong
+
+Errors come as `{ "error": "..." }` in plain words.
+
+| Code | What it means |
+| --- | --- |
+| 400 | `for` is missing, or is not a website or a description |
+| 401 | The key is wrong or has been switched off |
+| 422 | We could not read that website, or did not understand the words. Say what you build instead |
+| 429 | Too many calls in a short time. Wait a few minutes |
+| 503 | Busy. Try again in a few seconds |
+
+A website we have not seen before takes a little longer the first time.
+
+## Limits
+
+- Up to 100 investors and 100 emails a day for each person, on the website and by API together. The day starts at 00:00 UTC.
+- Looking again at an investor you have already seen that day costs nothing.
+- One key for each person. Making a new one switches the old one off.
+
+## Please be kind with it
+
+Write to investors one at a time, and only when they fit. A few good emails do more than a hundred copies of the same one. Please don't copy the data in bulk or sell it on. The full terms are at [vcfind.io/terms](https://vcfind.io/terms).
+
+## Questions
+
+Found something wrong, or have an idea? Open an issue here, or find Hiro on X: [@HiroDXB](https://x.com/HiroDXB).
+
+Good luck with what you are building.
