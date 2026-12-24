@@ -25,11 +25,12 @@ Emails are verified.
 
 ## Read more
 
-- [How to find VCs and investors for your startup](https://vcfind.io/how-to-find-investors)
-- [VCs and investors with verified emails](https://vcfind.io/verified-investor-emails)
-- [A free VC and investor database, open to everyone](https://vcfind.io/free-investor-database)
+- [How to find VCs and investors for your startup](https://vcfind.io/insights/how-to-find-investors)
+- [How to email investors, with an example](https://vcfind.io/insights/how-to-email-investors)
+- [VCs and investors with verified emails](https://vcfind.io/insights/verified-investor-emails)
+- [A free VC and investor database, open to everyone](https://vcfind.io/insights/free-investor-database)
 - [Investors by field, place, kind and stage](https://vcfind.io/investors)
-- [Questions about VC Find](https://vcfind.io/questions)
+- [Questions about VC Find](https://vcfind.io/insights/questions)
 
 ## How it helps
 
