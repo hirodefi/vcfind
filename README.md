@@ -23,6 +23,14 @@ Give it your website, or say what you build and where. For each investor you get
 
 Emails are verified.
 
+## Read more
+
+- [How to find VCs and investors for your startup](https://vcfind.io/how-to-find-investors)
+- [VCs and investors with verified emails](https://vcfind.io/verified-investor-emails)
+- [A free VC and investor database, open to everyone](https://vcfind.io/free-investor-database)
+- [Investors by field, place, kind and stage](https://vcfind.io/investors)
+- [Questions about VC Find](https://vcfind.io/questions)
+
 ## How it helps
 
 - **Start with a short list.** A few names that fit are more useful than a thousand that don't.
