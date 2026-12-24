@@ -2,7 +2,7 @@
 
 **Find the investors who fit your startup, for free: [vcfind.io](https://vcfind.io)**
 
-[![VC Find](https://vcfind.io/share/home.jpg)](https://vcfind.io)
+[![VC Find](https://vcfind.io/share/home.jpg?3)](https://vcfind.io)
 
 Type your website and see the investors who fit it best, going by what they have really backed. Thousands of active investors, worldwide. Completely free and open to everyone: no card, no paid plan.
 
