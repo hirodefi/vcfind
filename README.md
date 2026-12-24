@@ -4,7 +4,7 @@
 
 [![VC Find](https://vcfind.io/share/home.jpg)](https://vcfind.io)
 
-Type your website and see the ten investors who fit it best, going by what they have really backed. No card, no paid plan.
+Type your website and see the investors who fit it best, going by what they have really backed. Thousands of active investors, worldwide. Completely free and open to everyone: no card, no paid plan.
 
 You can do it on the website, or let your own AI agent do it with a free API key. This page shows both.
 
@@ -21,11 +21,11 @@ Give it your website, or say what you build and where. For each investor you get
 - the people to talk to
 - website, LinkedIn, X and email
 
-Emails are not checked and may be out of date, so look before you send.
+Emails are verified.
 
 ## How it helps
 
-- **Start with a short list.** Ten names that fit are more useful than a thousand that don't.
+- **Start with a short list.** A few names that fit are more useful than a thousand that don't.
 - **Know them before you write.** Open an investor and see their latest deals, stages and people.
 - **Narrow it down.** Ask for "angels in London", "seed" or "leads rounds".
 - **Keep the good ones.** Save them to a shortlist with your notes, and take it with you as a file.
@@ -34,8 +34,8 @@ Emails are not checked and may be out of date, so look before you send.
 ## Use it on the website
 
 1. Go to [vcfind.io](https://vcfind.io) and type your website.
-2. Your first ten investors of the day are open, no account needed.
-3. Sign up with your email for ten more at a time, a narrower search, a shortlist and an API key.
+2. Your first investors of the day are open, no account needed.
+3. Sign up with your email for many more, a narrower search, a shortlist and an API key.
 
 ## Connect your AI agent
 
@@ -65,17 +65,16 @@ Header: x-key, with the value of the environment variable VCFIND_KEY
 
 - "for" is my website, or what we build in plain words
 - "want" is optional and narrows it down, for example: angels in London
-- each call gives up to ten investors; for more, call the address in "next"
-- I can see 100 investors a day, so ask me before you go past the first 20
-- emails are not checked, so tell me that when you show me one
+- each call gives the best matches first; for more, call the address in "next"
+- there is a daily limit, "left_today" says what is left, so ask me before you use much of it
 - never write to an investor without asking me first
 
-My website is yourstartup.com. Start by showing me the ten who fit best and why.
+My website is yourstartup.com. Start by showing me the ones who fit best and why.
 ```
 
 ### Things to ask it
 
-- "Find ten investors for us and tell me which three to write to first."
+- "Find investors for us and tell me which three to write to first."
 - "Which of these have invested in the last three months?"
 - "Find angels in Berlin who back climate startups."
 - "Draft a short email to each of the top five. Mention a deal they did that is close to us."
@@ -93,7 +92,7 @@ x-key: vcfind_your_key_here
 | --- | --- | --- |
 | `for` | yes | A website (`yourstartup.com`), or what you build in plain words (`solar panels in Berlin`) |
 | `want` | no | Narrows it down: `angels`, `seed`, `based in London`, `cheques over $1M` |
-| `page` | no | 1 to 10, ten investors on each |
+| `page` | no | 1 to 10, the best matches come first |
 
 ### What comes back
 
@@ -122,12 +121,12 @@ An example with a made-up investor:
   ],
   "next": "https://vcfind.io/v1?for=yourstartup.com&page=2",
   "left_today": 90,
-  "note": "Emails are not checked and may be out of date."
+  "note": "Emails are verified."
 }
 ```
 
 - Anything we do not know is left out, so check that a field is there before you use it.
-- `next` is the address of the next ten. When it is missing, there are no more for this search or for today.
+- `next` is the address of the next investors. When it is missing, there are no more for this search or for today.
 - `left_today` is how many investors you can still see today.
 - `more_from` comes when you have reached today's limit, and says when it opens again.
 - `not_understood` holds the words from `want` that we could not make sense of.
@@ -138,7 +137,7 @@ An example with a made-up investor:
 import os, requests
 
 def find_investors(startup, want="", page=1):
-    """Up to ten investors who fit a startup. startup is a website, or what it builds in plain words."""
+    """Investors who fit a startup. startup is a website, or what it builds in plain words."""
     r = requests.get(
         "https://vcfind.io/v1",
         headers={"x-key": os.environ["VCFIND_KEY"]},
@@ -182,7 +181,7 @@ A website we have not seen before takes a little longer the first time.
 
 ## Limits
 
-- Up to 100 investors and 100 emails a day for each person, on the website and by API together. The day starts at 00:00 UTC.
+- There is a daily limit for each person, on the website and by API together. `left_today` tells you what is left. The day starts at 00:00 UTC.
 - Looking again at an investor you have already seen that day costs nothing.
 - One key for each person. Making a new one switches the old one off.
 
