@@ -1,0 +1,12 @@
+{
+  "name": "vcfind-mcp",
+  "version": "1.0.0",
+  "description": "VC Find MCP server: find VCs and investors who fit your startup, free (vcfind.io).",
+  "license": "MIT",
+  "bin": { "vcfind-mcp": "cmd/vcfind.js" },
+  "files": ["cmd/vcfind.js", "README.md", "LICENSE"],
+  "keywords": ["mcp", "vc", "vcs", "investors", "venture-capital", "fundraising", "vcfind"],
+  "homepage": "https://vcfind.io",
+  "repository": { "type": "git", "url": "https://github.com/hirodefi/vcfind" },
+  "engines": { "node": ">=18" }
+}

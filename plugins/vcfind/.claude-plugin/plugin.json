@@ -1,0 +1,20 @@
+{
+  "name": "vcfind",
+  "version": "1.0.0",
+  "description": "Find VCs and investors for a startup with VC Find (vcfind.io). Adds the vcfind MCP server (find_investors) and a skill for finding VCs and investors, free.",
+  "author": { "name": "Hiro", "url": "https://vcfind.io" },
+  "homepage": "https://vcfind.io",
+  "repository": "https://github.com/hirodefi/vcfind",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://vcfind.io/terms",
+  "keywords": ["vc", "vcs", "venture capital", "investors", "fundraising", "startup", "vc finder", "find vcs", "investor search"],
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "VC Find API key (optional)",
+      "description": "Your free key from https://vcfind.io/story (starts with vcfind_). With a key the daily limit is the same 100 investors as on the website. Leave it empty to try the first investors of the day without an account.",
+      "sensitive": true,
+      "required": false
+    }
+  }
+}

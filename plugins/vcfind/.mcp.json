@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "vcfind": {
+      "type": "http",
+      "url": "https://vcfind.io/mcp",
+      "headers": { "x-key": "${user_config.api_key}" }
+    }
+  }
+}

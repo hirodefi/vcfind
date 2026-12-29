@@ -1,0 +1,14 @@
+{
+  "name": "vcfind",
+  "owner": { "name": "Hiro", "url": "https://vcfind.io" },
+  "metadata": { "description": "VC Find: find the VCs and investors who fit your startup, free." },
+  "plugins": [
+    {
+      "name": "vcfind",
+      "source": "./plugins/vcfind",
+      "description": "Find VCs and investors for a startup with VC Find (vcfind.io): a free VC finder and investor search with verified emails. Adds the vcfind MCP server and a skill for finding VCs.",
+      "category": "productivity",
+      "tags": ["vc", "vcs", "investors", "venture-capital", "fundraising", "startups", "vc-finder", "investor-search"]
+    }
+  ]
+}

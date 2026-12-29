@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "vcfind": {
+      "command": "npx",
+      "args": ["-y", "github:hirodefi/vcfind"],
+      "env": { "VCFIND_KEY": "vcfind_your_key_here" }
+    }
+  }
+}

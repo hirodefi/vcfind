@@ -6,7 +6,7 @@
 
 Type your website and see the investors who fit it best, going by what they have really backed. Thousands of active investors, worldwide. Completely free and open to everyone: no card, no paid plan.
 
-You can do it on the website, or let your own AI agent do it with a free API key. This page shows both.
+You can do it on the website, let your own AI agent do it with a free API key, or connect it to Claude, Gemini, ChatGPT or Muse as an MCP server or plugin. This page shows all of them.
 
 ## What it is
 
@@ -87,6 +87,77 @@ My website is yourstartup.com. Start by showing me the ones who fit best and why
 - "Which of these have invested in the last three months?"
 - "Find angels in Berlin who back climate startups."
 - "Draft a short email to each of the top five. Mention a deal they did that is close to us."
+
+## Add it to your AI (MCP server, Claude, Gemini, ChatGPT, Muse)
+
+VC Find has an MCP server (Model Context Protocol, streamable HTTP) at **https://vcfind.io/mcp**. It has one tool, `find_investors`, with the same search, the same investors and the same daily limit as the website. A key goes in `x-key` or in `Authorization: Bearer`; in AI apps you can also sign in with your VC Find email and password (OAuth), so the tool works from the app's cloud.
+
+### Claude Code
+
+```bash
+/plugin marketplace add hirodefi/vcfind
+/plugin install vcfind@vcfind
+```
+
+Or in one step, on Claude Code 2.1.275 or later:
+
+```bash
+/plugin install vcfind --marketplace hirodefi/vcfind
+```
+
+The plugin adds the vcfind MCP server and a **find-vcs** skill. It asks for your API key once; leave it empty to try the first investors of the day.
+
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/hirodefi/vcfind
+```
+
+Set `VCFIND_KEY` when it asks. The extension adds the vcfind MCP server and the **find-vcs** skill.
+
+### Claude, ChatGPT and Muse
+
+Add a custom connector with this address:
+
+```text
+https://vcfind.io/mcp
+```
+
+- **Claude** (claude.ai and desktop): Settings, Connectors, Add custom connector, paste the address, then sign in with your VC Find email and password. Or add it with a key in a header: `Authorization: Bearer vcfind_your_key_here`.
+- **ChatGPT** (Business, Enterprise or Edu, or developer mode): Settings, Apps, Create, paste the address, choose OAuth or no authentication.
+- **Muse** (Meta): Settings, Connectors, Add custom connector, paste the address, sign in.
+
+### Claude Desktop, Cursor and other desktop apps (stdio)
+
+Desktop apps start a local process instead of calling a URL. This repository includes a small bridge that passes stdio to https://vcfind.io/mcp. Add this to `claude_desktop_config.json` (or `mcp.json`; the repository has one ready to copy):
+
+```json
+{
+  "mcpServers": {
+    "vcfind": {
+      "command": "npx",
+      "args": ["-y", "github:hirodefi/vcfind"],
+      "env": { "VCFIND_KEY": "vcfind_your_key_here" }
+    }
+  }
+}
+```
+
+### Any other MCP client
+
+```json
+{
+  "mcpServers": {
+    "vcfind": {
+      "type": "http",
+      "url": "https://vcfind.io/mcp",
+      "headers": { "x-key": "vcfind_your_key_here" }
+    }
+  }
+}
+```
+
+The MCP tool takes the same three inputs as the API: `for`, `want` and `page`. The OAuth sign-in is at https://vcfind.io/oauth/authorize; its metadata is at https://vcfind.io/.well-known/oauth-authorization-server and https://vcfind.io/.well-known/oauth-protected-resource.
 
 ## The API
 
