@@ -113,7 +113,7 @@ The plugin adds the vcfind MCP server and a **find-vcs** skill. It asks for your
 gemini extensions install https://github.com/hirodefi/vcfind
 ```
 
-Set `VCFIND_KEY` when it asks. The extension adds the vcfind MCP server and the **find-vcs** skill.
+Set `VCFIND_KEY` when it asks. The extension adds the vcfind MCP server and the **find-vcs** skill. (The manifest is at the root of this repository, `gemini-extension.json`.)
 
 ### Claude, ChatGPT and Muse
 

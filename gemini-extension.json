@@ -1,0 +1,24 @@
+{
+  "name": "vcfind",
+  "version": "1.0.0",
+  "description": "VC Find (vcfind.io): find the VCs and investors who fit your startup, free. A VC finder and investor search MCP tool, find_investors, plus a skill for finding VCs.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "vcfind": {
+      "httpUrl": "https://vcfind.io/mcp",
+      "headers": {
+        "x-key": "${VCFIND_KEY}"
+      },
+      "timeout": 120000,
+      "description": "VC Find MCP server: find VCs and investors (tool find_investors). Set VCFIND_KEY to your free key from https://vcfind.io/story; without it the first investors of the day are open."
+    }
+  },
+  "settings": [
+    {
+      "name": "VC Find API key",
+      "description": "Your free VC Find API key from https://vcfind.io/story, starts with vcfind_. Leave empty to try the first investors of the day without an account.",
+      "envVar": "VCFIND_KEY",
+      "sensitive": true
+    }
+  ]
+}
